@@ -1,33 +1,52 @@
 package com.yakir.orderstream.orders.api.controllers;
 
 
+import com.yakir.orderstream.orders.api.models.MessageResponse;
 import com.yakir.orderstream.orders.api.models.Order;
-import com.yakir.orderstream.orders.api.services.OrdersService;
+import com.yakir.orderstream.orders.api.models.OrderCreate;
+import com.yakir.orderstream.orders.api.models.OrderStatus;
+import com.yakir.orderstream.orders.api.services.OrdersServiceImpl;
 import com.yakir.orderstream.orders.api.services.UsersService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/orders")
 public class OrdersController {
 
 
-    private final OrdersService ordersService;
+    private final OrdersServiceImpl ordersService;
     private final UsersService usersService;
 
-    public OrdersController(OrdersService ordersService, UsersService usersService){
+    public OrdersController(OrdersServiceImpl ordersService, UsersService usersService){
         this.ordersService = ordersService;
         this.usersService = usersService;
     }
 
     @PostMapping
-    public Order createOrder(@RequestBody Order orderDto){
+    public Order createOrder(@Valid @RequestBody OrderCreate orderDto){
         String userId = usersService.getUserIdFromContext();
-        orderDto.setUserId(userId);
-        return this.ordersService.createOrder(orderDto);
+        return this.ordersService.createOrder(userId,orderDto);
     }
+
+    @GetMapping("/{orderId}")
+    public Order getOrderById(@PathVariable String orderId){
+        return this.ordersService.getOrderById(orderId);
+    }
+
+    @GetMapping("/user")
+    public List<Order> getUserOrders(){
+        String userId = usersService.getUserIdFromContext();
+        return this.ordersService.getUserOrders(userId);
+    }
+
+    @PatchMapping("/{orderId}/status")
+    public MessageResponse updateOrderStatus(@PathVariable String orderId, @RequestBody OrderStatus status){
+        return this.ordersService.updateOrderStatus(orderId,status);
+    }
+
 
 
 }
