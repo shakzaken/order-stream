@@ -1,4 +1,4 @@
-package com.yakir.orderstream.orders.api.models;
+package com.yakir.orderstream.orders.api.models.orders;
 
 
 import jakarta.validation.Valid;

@@ -1,9 +1,11 @@
 package com.yakir.orderstream.orders.api.controllers;
 
-import com.yakir.orderstream.orders.api.models.User;
-import com.yakir.orderstream.orders.api.models.UserLogin;
+import com.yakir.orderstream.orders.api.models.users.User;
+import com.yakir.orderstream.orders.api.models.users.UserCreate;
+import com.yakir.orderstream.orders.api.models.users.UserLogin;
 import com.yakir.orderstream.orders.api.services.UsersService;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,12 +28,12 @@ public class UsersController {
     }
 
     @PostMapping("/register")
-    public User createUser(@RequestBody User user){
+    public User createUser(@Valid @RequestBody UserCreate user){
         return this.usersService.createUser(user);
     }
 
     @PostMapping("/login")
-    public String login(@RequestBody UserLogin userLogin){
+    public String login(@Valid @RequestBody UserLogin userLogin){
         return this.usersService.login(userLogin);
     }
 

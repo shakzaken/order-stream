@@ -1,9 +1,9 @@
 package com.yakir.orderstream.orders.api.services;
 
-import com.yakir.orderstream.orders.api.models.MessageResponse;
-import com.yakir.orderstream.orders.api.models.Order;
-import com.yakir.orderstream.orders.api.models.OrderCreate;
-import com.yakir.orderstream.orders.api.models.OrderStatus;
+import com.yakir.orderstream.orders.api.models.orders.MessageResponse;
+import com.yakir.orderstream.orders.api.models.orders.Order;
+import com.yakir.orderstream.orders.api.models.orders.OrderCreate;
+import com.yakir.orderstream.orders.api.models.orders.OrderStatus;
 
 import java.util.List;
 
