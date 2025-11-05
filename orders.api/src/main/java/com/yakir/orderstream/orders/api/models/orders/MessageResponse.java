@@ -6,7 +6,8 @@ public class MessageResponse {
 
 
 
-    public MessageResponse(String orderStatusUpdatedSuccessfully) {
+    public MessageResponse(String message) {
+        this.message = message;
     }
 
     public String getMessage() {

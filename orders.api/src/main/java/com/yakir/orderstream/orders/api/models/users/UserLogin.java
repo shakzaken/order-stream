@@ -11,7 +11,7 @@ public class UserLogin {
     private String email;
 
     @NotBlank(message = "password is required")
-    @Size(min = 8, message = "password must be at least 8 characters long")
+    @Size(min = 6, message = "password must be at least 6 characters long")
     private String password;
 
     public String getEmail() {

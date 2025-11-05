@@ -1,8 +1,11 @@
 package com.yakir.orderstream.orders.api.models.orders;
 
+import jakarta.validation.constraints.NotNull;
+
 public class StatusRequest {
 
-    private OrderStatus orderStatus;
+    @NotNull
+    private  OrderStatus orderStatus;
 
     public OrderStatus getOrderStatus() {
         return orderStatus;

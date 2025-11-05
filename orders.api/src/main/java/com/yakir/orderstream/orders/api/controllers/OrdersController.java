@@ -1,10 +1,7 @@
 package com.yakir.orderstream.orders.api.controllers;
 
 
-import com.yakir.orderstream.orders.api.models.orders.MessageResponse;
-import com.yakir.orderstream.orders.api.models.orders.Order;
-import com.yakir.orderstream.orders.api.models.orders.OrderCreate;
-import com.yakir.orderstream.orders.api.models.orders.OrderStatus;
+import com.yakir.orderstream.orders.api.models.orders.*;
 import com.yakir.orderstream.orders.api.services.OrdersServiceImpl;
 import com.yakir.orderstream.orders.api.services.UsersService;
 import jakarta.validation.Valid;
@@ -43,8 +40,8 @@ public class OrdersController {
     }
 
     @PatchMapping("/{orderId}/status")
-    public MessageResponse updateOrderStatus(@PathVariable String orderId, @RequestBody OrderStatus status){
-        return this.ordersService.updateOrderStatus(orderId,status);
+    public MessageResponse updateOrderStatus(@PathVariable String orderId,@Valid @RequestBody StatusRequest statusRequest){
+        return this.ordersService.updateOrderStatus(orderId,statusRequest.getOrderStatus());
     }
 
 
