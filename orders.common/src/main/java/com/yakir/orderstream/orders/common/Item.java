@@ -1,4 +1,4 @@
-package com.yakir.orderstream.orders.api.models.orders;
+package com.yakir.orderstream.orders.common;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;

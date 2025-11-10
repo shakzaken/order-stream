@@ -21,6 +21,7 @@
 	<modules>
 		<module>orders.api</module>
 		<module>orders.worker</module>
+        <module>orders.common</module>
 	</modules>
 
 	<properties>

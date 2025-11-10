@@ -1,9 +1,9 @@
 package com.yakir.orderstream.orders.api.services;
 
 import com.yakir.orderstream.orders.api.models.orders.MessageResponse;
-import com.yakir.orderstream.orders.api.models.orders.Order;
+import com.yakir.orderstream.orders.common.Order;
 import com.yakir.orderstream.orders.api.models.orders.OrderCreate;
-import com.yakir.orderstream.orders.api.models.orders.OrderStatus;
+import com.yakir.orderstream.orders.common.OrderStatus;
 import com.yakir.orderstream.orders.api.repositories.OrdersRepository;
 
 
@@ -26,10 +26,14 @@ public class OrdersServiceImpl implements OrdersService {
 
     private final OrdersRepository orderRepository;
     private static final Logger logger = LoggerFactory.getLogger(OrdersServiceImpl.class);
+    private final OrdersPublisher ordersPublisher;
 
-    public OrdersServiceImpl(OrdersRepository ordersRepository){
+    public OrdersServiceImpl(OrdersRepository ordersRepository,OrdersPublisher ordersPublisher){
         this.orderRepository = ordersRepository;
+        this.ordersPublisher = ordersPublisher;
     }
+
+
 
 
 
@@ -40,6 +44,7 @@ public class OrdersServiceImpl implements OrdersService {
         try{
             var order = processOrder(orderCreate,userId);
             var savedOrder = this.orderRepository.save(order);
+            ordersPublisher.publishOrderCreated(savedOrder);
             return savedOrder;
         }catch (Exception exception){
             logger.error("Error creating order for user id: {}: {}", userId, exception.getMessage());

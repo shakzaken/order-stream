@@ -4,6 +4,7 @@ package com.yakir.orderstream.orders.api.controllers;
 import com.yakir.orderstream.orders.api.models.orders.*;
 import com.yakir.orderstream.orders.api.services.OrdersServiceImpl;
 import com.yakir.orderstream.orders.api.services.UsersService;
+import com.yakir.orderstream.orders.common.Order;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 

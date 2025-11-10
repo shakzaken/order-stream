@@ -1,4 +1,4 @@
-package com.yakir.orderstream.orders.api.events;
+package com.yakir.orderstream.orders.common.events;
 
 
 

@@ -1,7 +1,8 @@
 package com.yakir.orderstream.orders.api.config;
 
 
-import com.yakir.orderstream.orders.api.events.OrderCreatedEvent;
+
+import com.yakir.orderstream.orders.common.events.OrderCreatedEvent;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.beans.factory.annotation.Value;

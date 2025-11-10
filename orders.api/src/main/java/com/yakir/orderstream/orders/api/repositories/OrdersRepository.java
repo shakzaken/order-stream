@@ -1,6 +1,6 @@
 package com.yakir.orderstream.orders.api.repositories;
 
-import com.yakir.orderstream.orders.api.models.orders.Order;
+import com.yakir.orderstream.orders.common.Order;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.List;

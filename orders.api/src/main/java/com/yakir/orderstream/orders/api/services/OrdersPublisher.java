@@ -1,12 +1,11 @@
 package com.yakir.orderstream.orders.api.services;
 
 
-import com.yakir.orderstream.orders.api.events.OrderCreatedEvent;
-import com.yakir.orderstream.orders.api.models.orders.Order;
-import jakarta.validation.Valid;
+
+import com.yakir.orderstream.orders.common.Order;
+import com.yakir.orderstream.orders.common.events.OrderCreatedEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 

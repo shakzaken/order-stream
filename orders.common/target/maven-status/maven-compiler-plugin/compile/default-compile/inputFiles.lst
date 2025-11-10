@@ -1,0 +1,6 @@
+/Users/yakir/projects/java/spring/order-stream/orders.common/src/main/java/com/yakir/orderstream/orders/common/Item.java
+/Users/yakir/projects/java/spring/order-stream/orders.common/src/main/java/com/yakir/orderstream/orders/common/Order.java
+/Users/yakir/projects/java/spring/order-stream/orders.common/src/main/java/com/yakir/orderstream/orders/common/OrderStatus.java
+/Users/yakir/projects/java/spring/order-stream/orders.common/src/main/java/com/yakir/orderstream/orders/common/OrdersTopic.java
+/Users/yakir/projects/java/spring/order-stream/orders.common/src/main/java/com/yakir/orderstream/orders/common/SharedConstants.java
+/Users/yakir/projects/java/spring/order-stream/orders.common/src/main/java/com/yakir/orderstream/orders/common/events/OrderCreatedEvent.java

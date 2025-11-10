@@ -1,6 +1,7 @@
 package com.yakir.orderstream.orders.api.models.orders;
 
 
+import com.yakir.orderstream.orders.common.Item;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
 

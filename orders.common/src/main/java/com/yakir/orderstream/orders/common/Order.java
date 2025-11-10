@@ -1,4 +1,4 @@
-package com.yakir.orderstream.orders.api.models.orders;
+package com.yakir.orderstream.orders.common;
 
 import org.springframework.data.annotation.Id;
 
