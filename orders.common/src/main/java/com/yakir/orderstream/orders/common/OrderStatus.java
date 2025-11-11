@@ -4,8 +4,8 @@ import com.fasterxml.jackson.annotation.JsonValue;
 
 public enum OrderStatus {
     CREATED("CREATED"),
-    PACKED("PACKED"),
-    SHIPPED("SHIPPED")
+    SHIPPED("SHIPPED"),
+    DELIVERED("DELIVERED")
 
     ;
     private final String value;

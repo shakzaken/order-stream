@@ -1,4 +1,4 @@
-package com.yakir.orderstream.orders.worker.listener;
+package com.yakir.orderstream.orders.worker;
 
 
 import com.yakir.orderstream.orders.common.Order;
@@ -6,7 +6,6 @@ import com.yakir.orderstream.orders.common.OrderStatus;
 import com.yakir.orderstream.orders.common.Topics;
 import com.yakir.orderstream.orders.common.events.OrderCreatedEvent;
 import com.yakir.orderstream.orders.common.events.OrderShippedEvent;
-import com.yakir.orderstream.orders.worker.OrdersRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;

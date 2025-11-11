@@ -2,4 +2,3 @@ com/yakir/orderstream/orders/common/Order.class
 com/yakir/orderstream/orders/common/events/OrderCreatedEvent.class
 com/yakir/orderstream/orders/common/Item.class
 com/yakir/orderstream/orders/common/OrderStatus.class
-com/yakir/orderstream/orders/common/OrdersTopic.class

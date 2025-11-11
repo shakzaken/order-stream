@@ -2,21 +2,21 @@ package com.yakir.orderstream.orders.common.events;
 
 import java.time.Instant;
 
-public class OrderShippedEvent {
+public class OrderDeliveredEvent {
 
     private String orderId;
     private String userId;
-    private Instant shippedAt;
+    private Instant deliveredAt;
     private Integer amount;
 
-    public OrderShippedEvent() {
+    public OrderDeliveredEvent() {
     }
 
-    public OrderShippedEvent(String orderId,String userId,Integer amount){
+    public OrderDeliveredEvent(String orderId, String userId, Integer amount){
         this.orderId = orderId;
         this.userId = userId;
         this.amount = amount;
-        this.shippedAt = Instant.now();
+        this.deliveredAt = Instant.now();
     }
 
     public String getOrderId() {
@@ -36,11 +36,11 @@ public class OrderShippedEvent {
     }
 
     public Instant getShippedAt() {
-        return shippedAt;
+        return deliveredAt;
     }
 
     public void setShippedAt(Instant shippedAt) {
-        this.shippedAt = shippedAt;
+        this.deliveredAt = shippedAt;
     }
 
     public Integer getAmount() {
@@ -49,5 +49,15 @@ public class OrderShippedEvent {
 
     public void setAmount(Integer amount) {
         this.amount = amount;
+    }
+
+    @Override
+    public String toString() {
+        return "OrderDeliveredEvent{" +
+                "orderId='" + orderId + '\'' +
+                ", userId='" + userId + '\'' +
+                ", deliveredAt=" + deliveredAt +
+                ", amount=" + amount +
+                '}';
     }
 }
